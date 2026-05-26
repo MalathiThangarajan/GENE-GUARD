@@ -1,0 +1,18 @@
+DNA Analysis Report for pdb_seqres.txt.gz
+Date: 2025-09-21 08:52:18.412204
+
+Nucleotide Counts:
+A: 474065
+T: 443721
+G: 456072
+C: 454451
+
+Mutation Count (A+T): 917786
+Health Risk Score: 120%
+Prediction: High Risk
+
+Prevention Tips:
+- Consult a genetic counselor for detailed guidance.
+- Maintain a balanced diet rich in antioxidants.
+- Avoid smoking and excessive alcohol.
+- Regular medical check-ups and screening tests recommended.

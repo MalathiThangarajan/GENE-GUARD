@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="fw-bold text-primary display-5">🧬 DNA Learning Hub</h1>
+            <p class="text-muted lead">
+                Discover the building blocks of life, understand genetic risks, and explore your DNA insights.
+            </p>
+        </div>
+        
+        <!-- Accordion -->
+        <div class="accordion shadow-sm rounded overflow-hidden" id="dnaAccordion">
+            
+            <!-- Section 1 -->
+            <div class="accordion-item border-0">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button py-3 fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                        🧾 What is DNA?
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#dnaAccordion">
+                    <div class="accordion-body bg-light-subtle">
+                        <p><strong>DNA (Deoxyribonucleic Acid)</strong> is the hereditary material in humans and almost all organisms.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="list-group small shadow-sm">
+                                    <li class="list-group-item">📍 <strong>Nuclear DNA:</strong> Found in the cell nucleus</li>
+                                    <li class="list-group-item">⚡ <strong>Mitochondrial DNA (mtDNA):</strong> Found in the mitochondria</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mt-3 mt-md-0">DNA bases: <code>A</code>, <code>T</code>, <code>G</code>, <code>C</code>.  
+                                Humans have ~3 billion bases, with <strong>99% identical across all people</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 2 -->
+            <div class="accordion-item border-0">
+                <h2 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button collapsed py-3 fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                        ⚕️ Understanding Genetic Health Risks
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#dnaAccordion">
+                    <div class="accordion-body bg-light-subtle">
+                        <p>Genetic health risks estimate your likelihood of certain conditions.</p>
+                        <div class="row text-center">
+                            <div class="col-md-4">
+                                <div class="p-3 rounded shadow-sm bg-white">
+                                    🔹 <strong>Nucleotide Patterns</strong><br>
+                                    Distribution of A, T, G, C
+                                </div>
+                            </div>
+                            <div class="col-md-4 mt-3 mt-md-0">
+                                <div class="p-3 rounded shadow-sm bg-white">
+                                    🔹 <strong>Mutation Indicators</strong><br>
+                                    Detect sequence variations
+                                </div>
+                            </div>
+                            <div class="col-md-4 mt-3 mt-md-0">
+                                <div class="p-3 rounded shadow-sm bg-white">
+                                    🔹 <strong>Risk Assessment</strong><br>
+                                    AI-powered predictions
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-muted mt-3 small">
+                            Genetics is one factor — lifestyle & environment are equally important.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3 -->
+            <div class="accordion-item border-0">
+                <h2 class="accordion-header" id="headingThree">
+                    <button class="accordion-button collapsed py-3 fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                        🧪 About Our Analysis Method
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#dnaAccordion">
+                    <div class="accordion-body bg-light-subtle">
+                        <ol class="list-group list-group-numbered shadow-sm">
+                            <li class="list-group-item">📊 <strong>Data Processing:</strong> Count nucleotides (A, T, G, C)</li>
+                            <li class="list-group-item">🔍 <strong>Feature Extraction:</strong> Metrics like A+T content</li>
+                            <li class="list-group-item">🤖 <strong>Machine Learning:</strong> Random Forest classifier</li>
+                            <li class="list-group-item">📈 <strong>Risk Stratification:</strong> Low, Moderate, or High</li>
+                        </ol>
+                        <div class="alert alert-warning mt-3 small mb-0">
+                            ⚠️ Informational use only — not a medical diagnosis.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 4 -->
+            <div class="accordion-item border-0">
+                <h2 class="accordion-header" id="headingFour">
+                    <button class="accordion-button collapsed py-3 fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                        📊 Understanding Your Results
+                    </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#dnaAccordion">
+                    <div class="accordion-body bg-light-subtle">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Risk Categories</h5>
+                                <p><span class="badge bg-success">Low Risk</span> - Typical genetic patterns</p>
+                                <p><span class="badge bg-warning text-dark">Moderate Risk</span> - Variations worth monitoring</p>
+                                <p><span class="badge bg-danger">High Risk</span> - Significant variations</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Report Components</h5>
+                                <ul>
+                                    <li><strong>Nucleotide Count</strong></li>
+                                    <li><strong>Mutation Count</strong></li>
+                                    <li><strong>Risk Score</strong></li>
+                                    <li><strong>Recommendations</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 5 -->
+            <div class="accordion-item border-0">
+                <h2 class="accordion-header" id="headingFive">
+                    <button class="accordion-button collapsed py-3 fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+                        ❓ Frequently Asked Questions
+                    </button>
+                </h2>
+                <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#dnaAccordion">
+                    <div class="accordion-body bg-light-subtle">
+                        <h6>📂 File Format</h6>
+                        <p>Supports <strong>FASTA</strong> (.fasta, .fa) and plain text.</p>
+                        <h6>🔒 Data Privacy</h6>
+                        <p>We store <em>results only</em>, not raw sequences.</p>
+                        <h6>⚠️ Medical Use</h6>
+                        <p>Not a diagnostic tool — consult professionals.</p>
+                        <h6>📈 Accuracy</h6>
+                        <p>Results are <em>risk indicators</em>, not definitive diagnoses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Call-to-Action -->
+        <div class="card mt-5 shadow-lg border-0">
+            <div class="card-body text-center">
+                <h5 class="fw-bold mb-3">🚀 Ready to analyze your DNA?</h5>
+                <p class="text-muted">Upload your DNA file to receive instant personalized insights.</p>
+                <a href="{{ url_for('index') }}" class="btn btn-lg btn-gradient px-4 shadow-sm">
+                    Analyze DNA Now
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Styles -->
+<style>
+    /* Gradient Button */
+    .btn-gradient {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        color: #fff;
+        border: none;
+    }
+    .btn-gradient:hover {
+        opacity: 0.9;
+    }
+
+    /* Accordion Animation */
+    .accordion-button {
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    .accordion-button:not(.collapsed) {
+        background-color: #e9f2ff;
+        transform: scale(1.02);
+    }
+
+    /* Dark Mode Support */
+    @media (prefers-color-scheme: dark) {
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        .accordion-body.bg-light-subtle {
+            background-color: #1e1e1e !important;
+        }
+        .card {
+            background-color: #1c1c1c !important;
+        }
+        .btn-gradient {
+            background: linear-gradient(90deg, #4dabf7, #9775fa);
+        }
+    }
+</style>
+{% endblock %}

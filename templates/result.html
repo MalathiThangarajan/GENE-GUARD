@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNA Analysis Results</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);}
+        h1, h2 { text-align: center; color: #2c3e50; margin-bottom: 20px; }
+        .stats-container { display: flex; justify-content: space-around; flex-wrap: wrap; margin-top: 20px; gap: 15px; }
+        .stat-box { background: #ecf0f1; padding: 15px; border-radius: 10px; text-align: center; flex: 1 1 30%; }
+        .nucleotide-list { list-style: none; display: flex; justify-content: space-around; padding: 0; margin-top: 15px; flex-wrap: wrap; gap:10px;}
+        .nucleotide-list li { background: #3498db; color: white; padding: 10px 15px; border-radius: 8px; flex: 1 1 20%; text-align: center; }
+        .tips-list { list-style: none; padding-left:0; margin-top: 15px;}
+        .tips-list li { margin-bottom: 8px; background:#ecf0f1; padding:10px; border-radius:8px; display:flex; align-items:center; gap:10px;}
+        .btn { display: inline-block; padding: 10px 20px; margin-top: 15px; border-radius: 50px; text-decoration: none; color: white; background: #2ecc71; cursor:pointer; text-align:center; }
+        .btn-secondary { background: #3498db; }
+        .btn-history { background: #e67e22; }
+        canvas { max-width:100%; margin-top:15px; }
+    </style>
+</head>
+<body>
+<div class="container" id="report-content">
+    <h1>DNA Analysis Results</h1>
+
+    <div class="stats-container">
+        <div class="stat-box">
+            <h2>Mutation Count (A+T)</h2>
+            <p>{{ result.mutation_count }}</p>
+        </div>
+        <div class="stat-box">
+            <h2>Risk Score</h2>
+            <p>{{ result.risk_score }}%</p>
+        </div>
+        <div class="stat-box">
+            <h2>Prediction</h2>
+            <p>{{ result.prediction }}</p>
+        </div>
+    </div>
+
+    <h2>Nucleotide Distribution</h2>
+    <canvas id="nucleotideChart"></canvas>
+    <ul class="nucleotide-list">
+        <li>A: {{ result.A }}</li>
+        <li>T: {{ result.T }}</li>
+        <li>G: {{ result.G }}</li>
+        <li>C: {{ result.C }}</li>
+    </ul>
+
+    <h2>Prevention Tips</h2>
+    <ul class="tips-list">
+        {% for tip in result.tips %}
+        <li><i class="fas fa-check-circle"></i> {{ tip }}</li>
+        {% endfor %}
+    </ul>
+
+    <button id="download-pdf" class="btn"><i class="fas fa-download"></i> Download PDF Report</button>
+    <br><br>
+    <a href="/" class="btn btn-secondary">Analyze Another File</a>
+    <a href="/history" class="btn btn-history">View History</a>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Chart.js
+    const ctx = document.getElementById('nucleotideChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['A','T','G','C'],
+            datasets: [{
+                label: 'Nucleotide Count',
+                data: [{{ result.A }}, {{ result.T }}, {{ result.G }}, {{ result.C }}],
+                backgroundColor: ['#FF6384','#36A2EB','#FFCE56','#4BC0C0']
+            }]
+        },
+        options: { 
+            responsive:true, 
+            plugins:{legend:{display:false}}, 
+            scales:{y:{beginAtZero:true}} 
+        }
+    });
+
+    // PDF Download
+    document.getElementById('download-pdf').addEventListener('click', function() {
+        html2pdf().from(document.getElementById('report-content')).set({
+            margin:1, filename:'dna_analysis_report.pdf',
+            html2canvas:{scale:2}, jsPDF:{unit:'in', format:'letter', orientation:'portrait'}
+        }).save();
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+        <!-- Gene Quote Carousel -->
+        <div class="card shadow-lg border-0 mb-5">
+            <div class="card-body p-0">
+                <div id="geneQuotesCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="quote-slide bg-gradient-primary text-white p-5 text-center">
+                                <i class="fas fa-dna display-1 mb-3 opacity-50"></i>
+                                <blockquote class="blockquote mb-0">
+                                    <p class="fs-3 fst-italic">"The gene is the unit of heredity that carries the blueprint of life itself."</p>
+                                    <footer class="blockquote-footer mt-3 text-white-50">James D. Watson</footer>
+                                </blockquote>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="quote-slide bg-gradient-info text-white p-5 text-center">
+                                <i class="fas fa-microscope display-1 mb-3 opacity-50"></i>
+                                <blockquote class="blockquote mb-0">
+                                    <p class="fs-3 fst-italic">"In every living organism, genes write the story of evolution."</p>
+                                    <footer class="blockquote-footer mt-3 text-white-50">Francis Collins</footer>
+                                </blockquote>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="quote-slide bg-gradient-success text-white p-5 text-center">
+                                <i class="fas fa-heartbeat display-1 mb-3 opacity-50"></i>
+                                <blockquote class="blockquote mb-0">
+                                    <p class="fs-3 fst-italic">"Our genes don't determine our destiny; they determine our potential."</p>
+                                    <footer class="blockquote-footer mt-3 text-white-50">Deepak Chopra</footer>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#geneQuotesCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#geneQuotesCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold mb-3 gradient-text">DNA Analysis Tool</h1>
+            <p class="lead fs-4 text-muted">Unlock the secrets of your genetic code with AI-powered analysis</p>
+        </div>
+
+        <div class="card shadow-lg border-0 hover-lift">
+            <div class="card-header bg-gradient-primary text-white py-4">
+                <h4 class="mb-0"><i class="fas fa-upload me-2"></i>Upload DNA File</h4>
+            </div>
+            <div class="card-body p-5">
+                <form method="POST" action="{{ url_for('analyze') }}" enctype="multipart/form-data" class="needs-validation" novalidate>
+                    <div class="mb-4">
+                        <label for="dnaFile" class="form-label fw-semibold fs-5">Select DNA sequence file (FASTA format)</label>
+                        <div class="file-upload-area border-2 border-dashed rounded-3 p-4 text-center">
+                            <i class="fas fa-file-medical text-primary mb-3" style="font-size: 3rem;"></i>
+                            <p class="text-muted mb-2">Drag & drop your FASTA file here or click to browse</p>
+                            <p class="small text-muted">Supports .fasta, .fa, .txt files (Max: 10MB)</p>
+                            <input class="form-control d-none" type="file" id="dnaFile" name="dna_file" accept=".fasta,.fa,.txt" required>
+                            <button type="button" class="btn btn-outline-primary mt-2" onclick="document.getElementById('dnaFile').click()">
+                                <i class="fas fa-folder-open me-2"></i>Choose File
+                            </button>
+                            <div class="file-name mt-2 fw-semibold"></div>
+                        </div>
+                        <div class="invalid-feedback">Please select a valid FASTA file.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100 py-3 hover-lift">
+                        <i class="fas fa-dna me-2"></i>Analyze DNA Sequence
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row mt-5 g-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0 hover-lift">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-wrapper bg-gradient-primary rounded-circle mx-auto mb-3">
+                            <i class="fas fa-graduation-cap text-white fs-4"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Learning Hub</h5>
+                        <p class="card-text text-muted">Learn about DNA, genetics, and how our advanced analysis works.</p>
+                        <a href="{{ url_for('learning') }}" class="btn btn-outline-primary mt-auto">
+                            Explore <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0 hover-lift">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-wrapper bg-gradient-success rounded-circle mx-auto mb-3">
+                            <i class="fas fa-history text-white fs-4"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Analysis History</h5>
+                        <p class="card-text text-muted">View your previous DNA analysis results and detailed reports.</p>
+                        <a href="{{ url_for('history') }}" class="btn btn-outline-primary mt-auto">
+                            View History <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0 hover-lift">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-wrapper bg-gradient-info rounded-circle mx-auto mb-3">
+                            <i class="fas fa-cogs text-white fs-4"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">How It Works</h5>
+                        <p class="card-text text-muted">Our ML model analyzes nucleotide patterns to assess health risks.</p>
+                        <button class="btn btn-outline-primary mt-auto" data-bs-toggle="modal" data-bs-target="#infoModal">
+                            Learn More <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Quote Section -->
+        <div class="card border-0 bg-light mt-5">
+            <div class="card-body text-center p-5">
+                <i class="fas fa-quote-left text-primary fs-1 opacity-25 mb-3"></i>
+                <p class="fs-5 fst-italic text-dark">"The greatest revolution in our understanding of life came when we learned to read the language of genes."</p>
+                <footer class="blockquote-footer mt-2">Sydney Brenner</footer>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Info Modal -->
+<div class="modal fade" id="infoModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient-primary text-white">
+                <h5 class="modal-title"><i class="fas fa-info-circle me-2"></i>How DNA Analysis Works</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <p class="lead">Our advanced DNA analysis tool uses machine learning to assess genetic health risks:</p>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <span class="badge bg-primary rounded-circle p-2">1</span>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold">Nucleotide Analysis</h6>
+                                <p class="small text-muted mb-0">Counting nucleotide bases (A, T, G, C) in your DNA sequence</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <span class="badge bg-primary rounded-circle p-2">2</span>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold">Mutation Detection</h6>
+                                <p class="small text-muted mb-0">Calculating mutation indicators based on A+T content</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <span class="badge bg-primary rounded-circle p-2">3</span>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold">AI Classification</h6>
+                                <p class="small text-muted mb-0">Applying trained Random Forest classifier to predict risk levels</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <span class="badge bg-primary rounded-circle p-2">4</span>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold">Personalized Insights</h6>
+                                <p class="small text-muted mb-0">Generating personalized health recommendations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="alert alert-info mt-4">
+                    <i class="fas fa-lightbulb me-2"></i>
+                    <strong>Tip:</strong> Upload a FASTA format DNA file to get started with your analysis.
+                </div>
+                <div class="text-center mt-4">
+                    <i class="fas fa-dna text-primary fs-1 mb-2"></i>
+                    <p class="fst-italic text-muted">"Genes are like the story, and DNA is the language that the story is written in."</p>
+                    <small class="text-muted">- Sam Kean</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Get Started</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .gradient-text {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .file-upload-area {
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+        cursor: pointer;
+    }
+    
+    .file-upload-area:hover {
+        background: #e9ecef;
+        border-color: #0d6efd !important;
+    }
+    
+    .file-upload-area.dragover {
+        background: #e7f1ff;
+        border-color: #0d6efd !important;
+        transform: scale(1.02);
+    }
+    
+    .icon-wrapper {
+        width: 70px;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .hover-lift {
+        transition: all 0.3s ease;
+    }
+    
+    .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15) !important;
+    }
+    
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    }
+    
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%) !important;
+    }
+    
+    .bg-gradient-info {
+        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%) !important;
+    }
+    
+    .quote-slide {
+        min-height: 250px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .carousel-control-prev, .carousel-control-next {
+        width: 5%;
+    }
+</style>
+
+<script>
+    // File upload interaction
+    const fileInput = document.getElementById('dnaFile');
+    const fileUploadArea = document.querySelector('.file-upload-area');
+    const fileName = document.querySelector('.file-name');
+    
+    fileInput.addEventListener('change', function(e) {
+        if (this.files.length > 0) {
+            fileName.textContent = this.files[0].name;
+            fileUploadArea.classList.add('border-primary');
+        }
+    });
+    
+    // Drag and drop functionality
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        fileUploadArea.addEventListener(eventName, preventDefaults, false);
+    });
+    
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    
+    ['dragenter', 'dragover'].forEach(eventName => {
+        fileUploadArea.addEventListener(eventName, highlight, false);
+    });
+    
+    ['dragleave', 'drop'].forEach(eventName => {
+        fileUploadArea.addEventListener(eventName, unhighlight, false);
+    });
+    
+    function highlight() {
+        fileUploadArea.classList.add('dragover');
+    }
+    
+    function unhighlight() {
+        fileUploadArea.classList.remove('dragover');
+    }
+    
+    fileUploadArea.addEventListener('drop', handleDrop, false);
+    
+    function handleDrop(e) {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        fileInput.files = files;
+        fileName.textContent = files[0].name;
+        fileUploadArea.classList.add('border-primary');
+    }
+    
+    // Auto-rotate quotes carousel
+    const carousel = new bootstrap.Carousel('#geneQuotesCarousel', {
+        interval: 5000,
+        wrap: true
+    });
+    
+    // Form validation
+    (function() {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+            .forEach(function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+</script>
+{% endblock %}
